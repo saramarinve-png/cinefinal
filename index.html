@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine-Gira Medellín 2026</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="todo">
+
+        <header>
+            <div id="logo">
+                <img src="images/IMG_0657 (1).jpg" alt="no carga" width="60%" height="60%">
+            </div>
+
+
+            <nav class="mainmenu">
+                <button class="menu-toggle" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="sedes/sedes.html" class="active">Sedes</a></li>
+                    <li><a href="#">Tickets</a></li>
+                    <li><a href="viajeros/viajeros.html">Info Viajeros</a></li>
+                    <li><a href="#">Galería</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <div class="bloque-titulos">
+                <div class="gran-titulo">CINE–GIRA</div>
+                <div class="ciudad-titulo">MEDELLÍN, COLOMBIA</div>
+                <div class="ano-titulo">2026</div>
+            </div>
+
+            <p class="lema">7 DÍAS–7 PANTALLAS. "LA CIUDAD ES LA PELÍCULA"</p>
+
+            <div style="text-align: center; margin-bottom: 20px;">
+                <a href="#" class="btn-reserva">RESERVA TU CINE–PASS</a>
+            </div>
+
+            <section>
+                <article>
+                    <p class="fecha-meta">Del 10 al 17 de Octubre</p>
+
+                    <aside class="promo-aside">
+                        <h3>CUENTA REGRESIVA</h3>
+                        <div id="countdown">
+                            <div class="time-section">
+                                <span id="days">00</span>
+                                <small>días</small>
+                            </div>
+                            <div class="time-section">
+                                <span id="hours">14</span>
+                                <small>horas</small>
+                            </div>
+                            <div class="time-section">
+                                <span id="minutes">28</span>
+                                <small>min</small>
+                            </div>
+                            <div class="time-section">
+                                <span id="seconds">00</span>
+                                <small>seg</small>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <p>“En octubre de 2026, Cine-gira recorrerá 7 pantallas históricas de medellín para ofrecer a
+                        viajeros una inmersión cultural del circuito comercial”</p>
+
+                    <div class="video interno cine">
+                        <video src="images/videocine.mp4" width="100%" height="400" controls autoplay></video>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <div class="contacto-bloque">
+                <h3>TELÉFONO</h3>
+                <p>(604)-507-2510</p>
+            </div>
+            <div class="contacto-bloque">
+                <h3>EMAIL</h3>
+                <p><a href="mailto:cinegira@gmail.com">cinegira@gmail.com</a></p>
+            </div>
+            <div class="contacto-bloque">
+                <h3>INSTAGRAM</h3>
+                <p>@CINEGIRA_OFI</p>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        toggleButton.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        function updateCountdown() {
+            // Fecha de la Cine-Gira (10 de Octubre de 2026)
+            const targetDate = new Date('October 10, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const gap = targetDate - now;
+
+            // Conversiones de tiempo en milisegundos
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            if (gap > 0) {
+                const d = Math.floor(gap / day);
+                const h = Math.floor((gap % day) / hour);
+                const m = Math.floor((gap % hour) / minute);
+                const s = Math.floor((gap % minute) / second);
+
+                // Insertamos los valores en los contenedores del HTML
+                // Agrega un 0 a la izquierda si el número es menor a 10
+                document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+                document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+                document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+                document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+            } else {
+                // Mensaje si ya llegó la fecha
+                document.getElementById('countdown').innerHTML = "<h3>¡EL FESTIVAL HA EMPEZADO!</h3>";
+            }
+        }
+
+        // Ejecutar la función cada segundo
+        setInterval(updateCountdown, 1000);
+
+        // Ejecutar inmediatamente al cargar la página
+        updateCountdown();
+    </script>
+</body>
+
+</html>
